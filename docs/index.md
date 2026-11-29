@@ -54,13 +54,14 @@ We started with the children's-book subset of the UCSD Goodreads Book Graph and 
 
 <img width="2688" height="1485" alt="top_ten_flagged_themes" src="https://github.com/user-attachments/assets/7bbef537-b0c0-4e02-a28c-8dfa9f8ba7bf" />
 
-Only 2% of total one-star reviews were screened as containing complaints of inappropriateness. Among the 163 one-star reviews of children’s books, the top themes flagged with an inappropriateness complaint include “age-appropriateness”, “scary/dark”, “bad-influence”, “racism”, and “crude-language”. It is important to note that reviews can be, and were almost always, tagged with multiple labels.
+Only 2% of total one-star reviews were screened as containing complaints of inappropriateness. Among the 163 one-star reviews of children’s books, the top themes flagged with an inappropriateness complaint include “age-appropriateness”, “scary/dark”, “bad-influence”, “racism”, and “crude-language”. Reviews can be, and were almost always, tagged with multiple labels.
 
 The theme of age-appropriateness is by far the most common, surpassing the second most common theme by about 40 percentage points. Age-appropriateness may seem like a trivial label to include, as we are looking at inappropriateness complaints of children’s books, but it is a more telling label than might appear. 
 
 ~70% of reviews were labeled with age-appropriateness concerns, meaning that ~30% of reviews had complaints of inappropriateness that did not involve the target demographic’s age. A valuable contrast is made here: themes/topics of inappropriateness are separated between being child-oriented and not. 
 
 <img width="1846" height="1189" alt="themes_age_vs_other_bar" src="https://github.com/user-attachments/assets/81011b5d-6cd6-4753-898f-4f17c653071e" />
+
 
 <img width="2784" height="1485" alt="top_flagged_themes_age" src="https://github.com/user-attachments/assets/4b5b6abe-a44d-44b6-a576-53c7e27a85c8" />
 
@@ -70,23 +71,24 @@ In fact, four themes were labeled 100% of the time alongside the age-appropriate
 
 <img width="2688" height="1485" alt="top_flagged_themes_age_all" src="https://github.com/user-attachments/assets/878c2139-f139-45ea-a6a3-636395fa7c05" />
 
+
 ### Finding 2: Age-Appropriateness Vs. General Appropriateness
 
 <img width="2688" height="1778" alt="themes_age_vs_other_final" src="https://github.com/user-attachments/assets/2cb97b4b-adcf-4894-ae32-5c3af72049a5" />
 
-Here we took a look at the percentage-point difference between age-appropriateness reviews that mention a theme and all other reviews that mention a theme.
+Here we compare how often each theme appears in the two groups of reviews. For each theme, we calculate the percentage of age-appropriateness reviews that mention it and the percentage of all other reviews that mention it, then take the difference (in percentage points). Note that this differs from the share of a theme's reviews that carry the age-appropriateness label, reported in Finding 1.
 
-A positive bar (purple) means that the theme is more common in reviews with age-appropriateness complaints than reviews without age-appropriateness complaints. We see here that reviews flagged with the theme of racism are rarely associated with age-appropriateness. And to a lesser degree, the labels “non-factual”, “ableism”, and “religion” are rarely paired with the age-appropriateness label. 
+A positive bar (purple) means that the theme is more common in reviews with age-appropriateness complaints than reviews without them, and a negative bar (red) means it is less common. Bad-influence, crude-language and drugs/alcohol were more common in age-appropriateness reviews, while racism was much less common. Non-factual, ableism and religion also leaned negative, but by smaller margins. 
 
 <img width="2688" height="1778" alt="themes_age_vs_other" src="https://github.com/user-attachments/assets/cf50517a-7c81-44fa-b367-b129ebe9147b" />
 
-However, when we take the confidence intervals into consideration, only a handful of labels turn out to be significant. For the remaining labels, the differences cannot be distinguished from zero at this sample size (113 vs. 50 reviews). That means we cannot say whether they differ, not that they are the same. A larger sample, especially in the smaller group of reviews without age-appropriateness complaints, would give a fuller picture of which themes are associated with age-related versus general inappropriateness.
+However, when we take the confidence intervals into consideration, only a handful of labels turn out to be significant. For the remaining labels we found no clear evidence of a difference, but our sample is too small to rule one out. A larger sample, especially in the smaller group of reviews without age-appropriateness complaints, would give a fuller picture of which themes are associated with age-related versus general inappropriateness.
 
 ## Interpretation and limitations
 
 - **Strongest claim supported:**
   
-Within one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. This supports the claim that reviewers are most concerned with children’s books containing content that will have a bad-influence on children and content that depicts drugs/alcohol and crude-language. Additionally, the topic of racism is a top complaint among children’s book reviews, but it is a complaint associated with general inappropriateness, rather than age-appropriateness.
+Within one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. This supports the claim that reviewers are most concerned with children’s books containing content that will have a bad-influence on children and content that depicts drugs/alcohol and crude-language. Additionally, the topic of racism is a top complaint among children’s book reviews, but it is a complaint associated with general inappropriateness, rather than age-appropriateness. We suggest, then, that complaints of racism tend to be representational complaints, rather than child-oriented complaints.
 
 - **Claim not supported:**
 

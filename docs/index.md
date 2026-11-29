@@ -42,6 +42,8 @@ We started with the children's-book subset of the UCSD Goodreads Book Graph and 
 **Hand coding and comparison with Gemini.** We read the full text of a sample of candidates and coded whether the reviewer raised an appropriateness concern. Complaints about the plot or characters alone were coded as no. Confirmed complaints could receive multiple theme labels, such as age-appropriateness, bad influence, or violence. The project also saved Gemini theme labels for the complaints as a comparison with the human labels. Reviews without a keyword match could still contain appropriateness concerns, so the confirmed share measures complaints identified by this procedure.
 
 **Exploratory text analysis.** We compared the keyword-matched and unmatched reviews using one- and two-word phrases that appeared in at least 15 reviews. We ranked phrases by a weighted log-odds score and removed selected author names, book-title terms, and trigger words from the comparison. For the unmatched group, we also inspected a random sample of 15 review excerpts and used an eight-topic non-negative matrix factorization (NMF) model on TF–IDF-weighted words to explore recurring complaints. See the [exploration notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) and the [figure notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/04_make_figures.ipynb).
+![alt text](../notebooks/distinctive_terms_table.png)
+
 <img width="1800" height="1900" alt="distinctive_terms_table" src="https://github.com/user-attachments/assets/f3771b2b-ae41-47f1-9a19-cbf36420662b" />
 
 

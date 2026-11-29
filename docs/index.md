@@ -59,12 +59,16 @@ sample sizes, or evaluation metrics when relevant.]
 
 ## Reproducibility
 
-- **Repository:** [Link to the project repository.]
-- **Environment:** Run `uv sync --frozen` from the repository folder.
-- **Run order:** [List the notebooks and scripts in the order a reader should
-  run them, or link to the complete run order in the README.]
-- **Data access:** [Explain how an authorized reader can obtain or reconstruct
-  the data.]
+- **Repository:** [Goodreads-Team on GitHub](https://github.com/sofiabbas17-cmyk/Goodreads-Team.git)
+- **Environment:** From the repository root, run `uv sync --frozen` to set up the Python 3.13 environment, then select `.venv` as the notebook kernel. The cleaning notebook also requires `langdetect`, which is outside the lockfile. Install it with `uv pip install --python .venv/bin/python langdetect`. Set `GEMINI_API_KEY` locally if regenerating model labels.
+- **Data access:** Open the [UCSD Goodreads Book Graph dataset page](https://cseweb.ucsd.edu/~jmcauley/datasets/goodreads.html) and download the [Children’s review file](https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/byGenre/goodreads_reviews_children.json.gz) under **By Genre**. Read the compressed file as JSON Lines, keep rows where `rating == 1`, and save them as `notebooks/goodreads_onestar.csv`. UCSD provides the data for academic use and asks users to avoid redistribution.
+
+**Run order**
+
+1. From `notebooks/`, run [01_clean_data.ipynb](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/01_clean_data.ipynb) to recreate `goodreads_onestar_clean.csv`.
+2. From the same folder, run [02_explore_data.ipynb](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) to reproduce the keyword screen and exploratory text analysis. It creates a blank `inappropriate_to_code.csv` coding sheet. Keep any completed hand labels in a separate file before rerunning the export.
+3. Use the completed hand labels for the theme analysis. To regenerate the Gemini labels, run [llm_label_code_final_version.ipynb](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/llm_label_code_final_version.ipynb) from `notebooks/` with the prepared `inappropriate_reviews_llm_labels_edit.csv` input.
+4. From the repository root, use [sofia_branch_work.ipynb](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/sofia_branch_work.ipynb) for the figure-generation cells and [llm_label_analysis.ipynb](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/llm_label_analysis.ipynb) to analyze the saved `fourth_round_llm.csv` output.
 
 ## References
 

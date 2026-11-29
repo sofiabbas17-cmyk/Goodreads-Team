@@ -82,9 +82,11 @@ However, when we take the confidence intervals into consideration, only a handfu
 ## Interpretation and limitations
 
 - **Strongest claim supported:**
+  
 Within one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. This supports the claim that reviewers are most concerned with children’s books containing content that will have a bad-influence on children and content that depicts drugs/alcohol and crude-language. Additionally, the topic of racism is a top complaint among children’s book reviews, but it is a complaint associated with general inappropriateness, rather than age-appropriateness.
 
 - **Claim not supported:**
+
 We should avoid claiming that this data explores what children think about the books being reviewed. As many reviews reveal, parental figures and other adults are the ones writing reviews. The genre of children’s books is unique for this reason. We can not know what the actual target audience feels about books. It is important to remember that children are a vulnerable grouping that do not get any say from book ratings to book bans.
 
 - **Important limitations:**
@@ -93,6 +95,7 @@ We should avoid claiming that this data explores what children think about the b
 2. These reviews are from the years 2007 to 2017. This means we can not confidently suggest what our findings may reflect in the current cultural moment. Rather, these findings give us a snapshot that perhaps acts as the precursor for what recent reviews reveal to us.
 
 - **Social-science implications:**
+  
 These reviews offer a glimpse into the standards of morality and sensitive content that parents and adult readers have identified as appropriate for children. These reviews were written between 2007 and 2017, before the recent surge in book challenges and bans, so they cannot tell us if and how reviewers’ concerns have changed since. Instead, we can use these reviews as a baseline, and our methodology can be applied to more recent reviews as the data becomes available.
 
 Only about 2% of one-star reviews were screened as containing complaints of inappropriateness. One-star reviewers on Goodreads are not congruous with those who formally challenge books in schools and libraries, so this figure should not be read as a measure of public concern about book content. It does suggest that, among these reviewers, content-based objections made up a small share of negative reviews during this period. This raises two questions for future work:
@@ -116,5 +119,6 @@ Only about 2% of one-star reviews were screened as containing complaints of inap
 
 ## References
 
-[List data sources, research literature, software, and other material cited on
-this page. Include links where appropriate.]
+American Library Association. (2024, March 20). Book ban data. American Library Association. Www.Ala.Org. https://www.ala.org/bbooks/book-ban-data
+
+dgoldberg. (2026, October 5). Nearly 12,000 school book bans nationwide in 2025-2026—Biggest number in a single year. PEN America. https://pen.org/press-release/nearly-12000-school-book-bans-in-2025-2026/

@@ -10,11 +10,11 @@ information, or material that you do not have permission to share.
 
 <img width="1200" height="628" alt="1_1An64QITH2du6dsmZQZQxg" src="https://github.com/user-attachments/assets/933f4267-25d3-4c46-ae59-d85b6ddc057a" />
 
-# Exploring GoodReads Reviews: Children Books' 1-Star Reviews
+# Exploring GoodReads Reviews: _Children Books' One-Star Reviews_
 
 **Team:** Keai, Melody, Sofia
 
-We studied book reviews from Goodreads, the world's largest site for readers, using a dataset provided by the University of California, San Diego. We looked specifically at one-star reviews within the genre of children's books. We found that among one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. 
+We studied book reviews from GoodReads, the world's largest site for readers, using a dataset provided by the University of California, San Diego. We looked specifically at one-star reviews within the genre of children's books. We found that among one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. 
 
 ## Research question and motivation
 

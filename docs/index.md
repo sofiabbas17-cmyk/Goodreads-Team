@@ -8,11 +8,13 @@ This website is public. Do not include private data, credentials, identifying
 information, or material that you do not have permission to share.
 -->
 
+<img width="1200" height="628" alt="1_1An64QITH2du6dsmZQZQxg" src="https://github.com/user-attachments/assets/933f4267-25d3-4c46-ae59-d85b6ddc057a" />
+
 # Exploring GoodReads Reviews: Children Books' 1-Star Reviews
 
-**Team:** [Keai, Melody, Sofia]
+**Team:** Keai, Melody, Sofia
 
-We studied book reviews from the website Goodreads using a dataset provided by the University of California, San Diego. We looked specifically at one-star reviews within the genre of children's books. We found that among one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. 
+We studied book reviews from Goodreads, the world's largest site for readers, using a dataset provided by the University of California, San Diego. We looked specifically at one-star reviews within the genre of children's books. We found that among one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. 
 
 ## Research question and motivation
 
@@ -43,7 +45,7 @@ We started with the children's-book subset of the UCSD Goodreads Book Graph and 
 
 **Exploratory text analysis.** We compared the keyword-matched and unmatched reviews using one- and two-word phrases that appeared in at least 15 reviews. We ranked phrases by a weighted log-odds score and removed selected author names, book-title terms, and trigger words from the comparison. For the unmatched group, we also inspected a random sample of 15 review excerpts and used an eight-topic non-negative matrix factorization (NMF) model on TF–IDF-weighted words to explore recurring complaints. See the [exploration notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) and the [figure notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/04_make_figures.ipynb).
 
-<img width="1800" height="1800" alt="distinctive_terms_table" src="https://github.com/user-attachments/assets/f3771b2b-ae41-47f1-9a19-cbf36420662b" />
+<img width="1800" height="1900" alt="distinctive_terms_table" src="https://github.com/user-attachments/assets/f3771b2b-ae41-47f1-9a19-cbf36420662b" />
 
 
 ## Findings

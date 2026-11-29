@@ -12,13 +12,16 @@ information, or material that you do not have permission to share.
 
 **Team:** [Keai, Melody, Sofia]
 
-[In two or three sentences, state what you studied and the main result.]
+We studied book reviews from the website Goodreads using a dataset provided by the University of California, San Diego. We looked specifically at one-star reviews within the genre of children's books. We found that among one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. 
 
 ## Research question and motivation
 
-**Research question:** Among one-star reviews of children’s books on Goodreads, what portion of the reviews are complaints of appropriateness and which topics or themes do they judge as inappropriate, particularly for the intended child audience?
+**Research question:** Among one-star reviews of children’s books on Goodreads, what share of the reviews are complaints of appropriateness and which topics or themes do they judge as inappropriate, particularly for the intended child audience?
 
-We expect a majority of these one-star reviews to consist of dissatisfaction towards quality of storytelling and objections towards content matter. We are interested in exploring how text analysis of one-star reviews may reveal the values and literary standards held by readers (particularly by parental figures/adults actually writing the reviews). What constitutes appropriate content for a children’s book can be a controversial topic that reflects slices of the present cultural moment. 
+Our research question stems from an interest in the recent American political and cultural discourse surrounding book bans of children’s books. In just the 2025-2026 school year, close to 12,000 books have been banned in public schools nationwide. Heated conversations around rising censorship have come to the mainstream, and deciding what counts as appropriate content for children has become an increasingly contentious topic. In recent years, banned content often involves themes of gender identity, LGBTQ+ awareness, and the lived experiences of racial/ethnic groups.
+
+While we are curious about objections towards content matter, we expect a majority of these one-star reviews to consist of dissatisfaction towards quality of storytelling. We are interested in exploring how text analysis of one-star reviews may reveal the values and literary standards held by readers (particularly by parental figures/adults actually writing the reviews). Finding out what constitutes appropriate content for a children’s book may reflect slices of the cultural moment.
+
 
 ## Data
 
@@ -30,32 +33,74 @@ Additionally, we cannot confirm whether users have actually read the books they 
 
 
 We started with the children's-book subset of the UCSD Goodreads Book Graph and focused on one-star reviews to study the reasons behind the lowest ratings. We dropped reviews with missing text, used automated language detection to retain English reviews, and removed duplicate combinations of reviewer and review text. The cleaning notebook also explores reviews from 2015–2017. The analysis uses the cleaned export covering the full 2007–2017 period. See the [data cleaning notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/01_clean_data.ipynb).
+<img width="2598" height="2805" alt="tf-idf_words" src="https://github.com/user-attachments/assets/2dc6d8f8-e934-4600-9a41-67f95fd67f2c" />
+
 
 ## Methods
 
 **Keyword screening.** We searched the 8,801 eligible reviews for words and phrases such as “inappropriate,” “not suitable,” “too scary,” and “not for kids.” The case-insensitive search flagged 224 candidates, all of which were exported for review. The triggering phrase was retained to show why each review was flagged.
 
-**Hand coding and comparison with Gemini.** We read the full text of each candidate and coded whether the reviewer raised an appropriateness concern. Complaints about the plot or characters alone were coded as no. Confirmed complaints could receive multiple theme labels, such as age-appropriateness, bad influence, or violence.The project also saved Gemini theme labels for the complaints as a comparison with the human labels. Reviews without a keyword match could still contain appropriateness concerns, so the confirmed share measures complaints identified by this procedure.
+**Hand coding and comparison with Gemini.** We read the full text of a sample of candidates and coded whether the reviewer raised an appropriateness concern. Complaints about the plot or characters alone were coded as no. Confirmed complaints could receive multiple theme labels, such as age-appropriateness, bad influence, or violence. The project also saved Gemini theme labels for the complaints as a comparison with the human labels. Reviews without a keyword match could still contain appropriateness concerns, so the confirmed share measures complaints identified by this procedure.
 
 **Exploratory text analysis.** We compared the keyword-matched and unmatched reviews using one- and two-word phrases that appeared in at least 15 reviews. We ranked phrases by a weighted log-odds score and removed selected author names, book-title terms, and trigger words from the comparison. For the unmatched group, we also inspected a random sample of 15 review excerpts and used an eight-topic non-negative matrix factorization (NMF) model on TF–IDF-weighted words to explore recurring complaints. See the [exploration notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) and the [figure notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/04_make_figures.ipynb).
+<img width="2385" height="1950" alt="tf-idf_words" src="https://github.com/user-attachments/assets/8a8a636d-22bd-4962-bebb-e1919ff0d026" />
+
 
 ## Findings
 
-### Finding 1: [Descriptive title]
+### Finding 1: Top Themes Flagged with Inappropriateness Complaint
 
-[Add a readable figure or table and explain what it shows. Include units,
-sample sizes, or evaluation metrics when relevant.]
+<img width="2688" height="1485" alt="top_ten_flagged_themes" src="https://github.com/user-attachments/assets/7bbef537-b0c0-4e02-a28c-8dfa9f8ba7bf" />
 
-### Finding 2: [Descriptive title]
+Only 2% of total one-star reviews were screened as containing complaints of inappropriateness. Among the 163 one-star reviews of children’s books, the top themes flagged with an inappropriateness complaint include “age-appropriateness”, “scary/dark”, “bad-influence”, “racism”, and “crude-language”. It is important to note that reviews can be, and were almost always, tagged with multiple labels.
 
-[Add another result only if it helps answer the research question.]
+The theme of age-appropriateness is by far the most common, surpassing the second most common theme by about 40 percentage points. Age-appropriateness may seem like a trivial label to include, as we are looking at inappropriateness complaints of children’s books, but it is a more telling label than might appear. 
+
+~70% of reviews were labeled with age-appropriateness concerns, meaning that ~30% of reviews had complaints of inappropriateness that did not involve the target demographic’s age. A valuable contrast is made here: themes/topics of inappropriateness are separated between being child-oriented and not. 
+
+<img width="1846" height="1189" alt="themes_age_vs_other_bar" src="https://github.com/user-attachments/assets/81011b5d-6cd6-4753-898f-4f17c653071e" />
+
+<img width="2784" height="1485" alt="top_flagged_themes_age" src="https://github.com/user-attachments/assets/4b5b6abe-a44d-44b6-a576-53c7e27a85c8" />
+
+Because our research question is focused on what constitutes appropriate content for children’s books, we continued our analysis by filtering for reviews labeled with “age-appropriateness”. The label distribution as well as the order of most to least common themes changed, interestingly. Some themes dropped in ranking, while others rose. The labels of “scary/dark”, “bad-influence”, and “crude-language” went up to 31.9%, 28.3%, and 19.5%, respectively. 
+
+In fact, four themes were labeled 100% of the time alongside the age-appropriate label. In the context of children’s content, complaints of bad-influence and drugs/alcohol are often (and in this case, always) associated with age-appropriateness.
+
+<img width="2688" height="1485" alt="top_flagged_themes_age_all" src="https://github.com/user-attachments/assets/878c2139-f139-45ea-a6a3-636395fa7c05" />
+
+### Finding 2: Age-Appropriateness Vs. General Appropriateness
+
+<img width="2688" height="1778" alt="themes_age_vs_other_final" src="https://github.com/user-attachments/assets/2cb97b4b-adcf-4894-ae32-5c3af72049a5" />
+
+Here we took a look at the percentage-point difference between age-appropriateness reviews that mention a theme and all other reviews that mention a theme.
+
+A positive bar (purple) means that the theme is more common in reviews with age-appropriateness complaints than reviews without age-appropriateness complaints. We see here that reviews flagged with the theme of racism are rarely associated with age-appropriateness. And to a lesser degree, the labels “non-factual”, “ableism”, and “religion” are rarely paired with the age-appropriateness label. 
+
+<img width="2688" height="1778" alt="themes_age_vs_other" src="https://github.com/user-attachments/assets/cf50517a-7c81-44fa-b367-b129ebe9147b" />
+
+However, when we take the confidence intervals into consideration, only a handful of labels turn out to be significant. For the remaining labels, the differences cannot be distinguished from zero at this sample size (113 vs. 50 reviews). That means we cannot say whether they differ, not that they are the same. A larger sample, especially in the smaller group of reviews without age-appropriateness complaints, would give a fuller picture of which themes are associated with age-related versus general inappropriateness.
 
 ## Interpretation and limitations
 
-- **Strongest claim supported:** [What can you conclude from the evidence?]
-- **Claim not supported:** [What tempting conclusion should readers avoid?]
-- **Important limitations:** [Where can the data or method fail?]
-- **Social-science implications:** [Why do the findings matter in context?]
+- **Strongest claim supported:**
+Within one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. This supports the claim that reviewers are most concerned with children’s books containing content that will have a bad-influence on children and content that depicts drugs/alcohol and crude-language. Additionally, the topic of racism is a top complaint among children’s book reviews, but it is a complaint associated with general inappropriateness, rather than age-appropriateness.
+
+- **Claim not supported:**
+We should avoid claiming that this data explores what children think about the books being reviewed. As many reviews reveal, parental figures and other adults are the ones writing reviews. The genre of children’s books is unique for this reason. We can not know what the actual target audience feels about books. It is important to remember that children are a vulnerable grouping that do not get any say from book ratings to book bans.
+
+- **Important limitations:**
+
+1. Our data sample is not large enough to make broad conclusions about how relevant certain topics are in reviews.
+2. These reviews are from the years 2007 to 2017. This means we can not confidently suggest what our findings may reflect in the current cultural moment. Rather, these findings give us a snapshot that perhaps acts as the precursor for what recent reviews reveal to us.
+
+- **Social-science implications:**
+These reviews offer a glimpse into the standards of morality and sensitive content that parents and adult readers have identified as appropriate for children. These reviews were written between 2007 and 2017, before the recent surge in book challenges and bans, so they cannot tell us if and how reviewers’ concerns have changed since. Instead, we can use these reviews as a baseline, and our methodology can be applied to more recent reviews as the data becomes available.
+
+Only about 2% of one-star reviews were screened as containing complaints of inappropriateness. One-star reviewers on Goodreads are not congruous with those who formally challenge books in schools and libraries, so this figure should not be read as a measure of public concern about book content. It does suggest that, among these reviewers, content-based objections made up a small share of negative reviews during this period. This raises two questions for future work:
+
+1. Do content-based complaints remain a small share of one-star reviews in more recent data, or has their share grown since 2017 as socio-political discourse over children's book content has intensified?
+2. Among the remaining one-star reviews, which concerns dominate (for example, plot, characters, illustrations, or how well the book holds attention)? Comparing these shares would show how content-based complaints rank against other reasons for dissatisfaction.
+
 
 ## Reproducibility
 

@@ -59,7 +59,7 @@ sample sizes, or evaluation metrics when relevant.]
 
 ## Reproducibility
 
-- **Repository:** [Goodreads-Team on GitHub](https://github.com/sofiabbas17-cmyk/Goodreads-Team)
+- **Repository:** [Goodreads-Team on GitHub](https://github.com/sofiabbas17-cmyk/Goodreads-Team.git)
 - **Environment:** From the repository root, run `uv sync --frozen` to set up the Python 3.13 environment, then select `.venv` as the notebook kernel. The cleaning notebook also requires `langdetect`, which is outside the lockfile. Install it with `uv pip install --python .venv/bin/python langdetect`. Set `GEMINI_API_KEY` locally if regenerating model labels.
 - **Data access:** Open the [UCSD Goodreads Book Graph dataset page](https://cseweb.ucsd.edu/~jmcauley/datasets/goodreads.html) and download the [Children’s review file](https://mcauleylab.ucsd.edu/public_datasets/gdrive/goodreads/byGenre/goodreads_reviews_children.json.gz) under **By Genre**. Read the compressed file as JSON Lines, keep rows where `rating == 1`, and save them as `notebooks/goodreads_onestar.csv`. UCSD provides the data for academic use and asks users to avoid redistribution.
 

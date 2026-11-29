@@ -33,7 +33,6 @@ Additionally, we cannot confirm whether users have actually read the books they 
 
 
 We started with the children's-book subset of the UCSD Goodreads Book Graph and focused on one-star reviews to study the reasons behind the lowest ratings. We dropped reviews with missing text, used automated language detection to retain English reviews, and removed duplicate combinations of reviewer and review text. The cleaning notebook also explores reviews from 2015–2017. The analysis uses the cleaned export covering the full 2007–2017 period. See the [data cleaning notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/01_clean_data.ipynb).
-<img width="2598" height="2805" alt="tf-idf_words" src="https://github.com/user-attachments/assets/2dc6d8f8-e934-4600-9a41-67f95fd67f2c" />
 
 
 ## Methods

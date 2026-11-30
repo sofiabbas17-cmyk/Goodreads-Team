@@ -178,6 +178,8 @@ We should avoid claiming that this data explores what children think about the b
   - Our keyword screening method limits our sample to reviews screened to have complaints of inappropriateness. Potential candidate reviews may have been overlooked by this screening round.
   - These reviews are from the years 2007 to 2017. This means we can not confidently suggest what our findings may reflect in the current cultural moment. Rather, these findings give us a snapshot that perhaps acts as the precursor for what recent reviews reveal to us.
 
+
+
 - **Social-science implications:**
   
 These reviews offer a glimpse into the standards of morality and sensitive content that parents and adult readers have identified as appropriate for children. These reviews were written between 2007 and 2017, before the recent surge in book challenges and bans, so they cannot tell us if and how reviewers’ concerns have changed since. Instead, we can use these reviews as a baseline, and our methodology can be applied to more recent reviews as the data becomes available.

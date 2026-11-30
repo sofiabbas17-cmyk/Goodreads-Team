@@ -174,8 +174,9 @@ We should avoid claiming that this data explores what children think about the b
 
 - **Important limitations:**
 
-1. Our data sample is not large enough to make broad conclusions about how relevant certain topics are in reviews.
-2. These reviews are from the years 2007 to 2017. This means we can not confidently suggest what our findings may reflect in the current cultural moment. Rather, these findings give us a snapshot that perhaps acts as the precursor for what recent reviews reveal to us.
+  - Our data sample is relatively small so we can't make broad conclusions about how relevant certain topics are in reviews.
+  - Our keyword screening method limits our sample to reviews screened to have complaints of inappropriateness. Potential candidate reviews may have been overlooked by this screening round.
+  - These reviews are from the years 2007 to 2017. This means we can not confidently suggest what our findings may reflect in the current cultural moment. Rather, these findings give us a snapshot that perhaps acts as the precursor for what recent reviews reveal to us.
 
 - **Social-science implications:**
   

@@ -65,7 +65,8 @@ We first random pick 50 reviews as our sample from the total 163 reviews. And we
 
 We totally ran 3 rounds of LLM labeling. See the LLM label notebook. We used Gemini API key for the 3 rounds of labeling. We used the label rules and extra rules to tell gemini how to label. Label rules just means we give each label detailed definition, and extra rules means we want to put something extra to tell gemini what to notice when doing its labeling. 
 
-3-1 Labels definitions and extra rules
+3-1 Labels definitions and extra rules:
+
 Below is the 3 versions of labels' definition and 2 versions of extra rules. Below is the 3 versions of lables' definition and 2 versions of extra rules:
 
 | Label | Definition/Rule (V1) | Definition/Rule (V2) | Definition/Rule (V3) | Notes |

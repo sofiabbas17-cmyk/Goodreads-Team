@@ -93,13 +93,15 @@ We totally ran 3 rounds of LLM labeling. See the LLM label notebook. We used Gem
 | Version B | V3 LLM labels above | 1. Label by the topic of the complaint. Give every label whose definition is met by what the reviewer actually says; give none if no definition is met.<br>2. Base the labels only on the reviewer's own words. Do not infer a complaint that is not in the text. A review that only says the book is bad, boring, or disappointing, or that dislikes the plot or characters, gets no labels.<br>3. bad-influence and drugs/alcohol are always about a young audience: whenever either is given, also give age-appropriateness.<br>4. racism, ableism, and classism are about the book's treatment of people or subjects regardless of the audience's age. Do not add age-appropriateness for these unless the reviewer also says the book is not appropriate for children, or rule 3 applies.<br>5. If a complaint is about pictures, give illustrations plus the label for what is wrong with them (e.g., scary/dark or drugs/alcohol). Also give crude-language only when the pictures are suggestive, sexual, or vulgar.<br>6. scary/dark does not automatically imply age-appropriateness. Give age-appropriateness with scary/dark only when the reviewer says the book is not appropriate or suitable for children or a young age group. |
 
 Detailed Process:
+
 (1) We First run LLM label with the 1st version of labels' definition and 1st version of extra rule with the 50 reviews sample. First round accuracy is: 0.795. We compared the LLM labeling result with our hand labels. And then we polish the labels' definitions but the extra rules stay the same.
 
 (2) And then we run second round for the same 50 samples with the V2 labels definition and V1 extra rule. Second round accuracy is 0.846. And then we polish the labels' definitions again and this time also the extra rules.
 
 (3) And then we run third round for the same 50 samples with the V3 labels definition and V2 extra rule. Third round accuracy is 0.912. And then we use the last version to ask LLM to label the whole 163 reviews for later analysis.
 
-Accuracy:
+Accuracy metrics:
+
 Since we allow for multiple labels, the way to calculate the accuracy become complex. 
 
 **4.Exploratory text analysis.** We compared the keyword-matched and unmatched reviews using one- and two-word phrases that appeared in at least 15 reviews. We ranked phrases by a weighted log-odds score and removed selected author names, book-title terms, and trigger words from the comparison. For the unmatched group, we also inspected a random sample of 15 review excerpts and used an eight-topic non-negative matrix factorization (NMF) model on TF–IDF-weighted words to explore recurring complaints. See the [exploration notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) and the [figure notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/04_make_figures.ipynb).

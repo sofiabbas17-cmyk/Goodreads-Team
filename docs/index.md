@@ -39,7 +39,7 @@ We started with the children's-book subset of the UCSD Goodreads Book Graph and 
 
 ## Methods
 
-**1.Keyword screening to find the inappropriate data frame.** 
+**1. Keyword screening to find the inappropriate data frame.** 
 
 To find one-star reviews that may complain about appropriateness, we screened the 8,801 cleaned one-star reviews (English only, duplicates removed, at least 10 words) with a dictionary of trigger phrases. The phrases fall into five rule groups:
 
@@ -56,16 +56,16 @@ Matching was case-insensitive. A review was kept if it contained at least one of
 Limitations for this part: Screening only retrieves candidate reviews; it does not decide whether a review is really a complaint about appropriateness. Some matches are false positives, for example, a reviewer saying that they themselves are "too old for" a book, or a description of a "night too dark for comfort." These cases are resolved in the hand-labeling step that follows. More importantly, because the sample is built from trigger phrases, our results describe how many of the reviews containing a trigger phrase are genuine complaints about appropriateness, and which topics they raise. Reviews that complain about inappropriate content without using any of these phrases are never included, so the 224 reviews should be read as a lower bound on the number of appropriateness complaints, not as an estimate of all of them.
 
 
-**2.Hand labeling 50 reviews sample first.** 
+**2. Hand labeling a 50 review sample.** 
 
 We first randomly picked 50 reviews as our sample from the total 163 reviews. We hand labeled these reviews with 18 labels including: age-appropriateness, religion, racism, body-shaming, bad-influence, scary/dark, illustrations, abuse, ableism, non-factual, sexism, classism, violence, witchcraft, crude-language, drugs/alcohol, preachy, sexuality. Our hand label rule is: as long as one review is relevant to any theme of the labels, we will put the label for that review. In short, we allow multiple labels for each inappropriate review in both the 50 samples and also the rest of the 163 reviews.
 
 
-**3.Three rounds of LLM labeling.** 
+**3. Three rounds of LLM labeling.** 
 
-In total, we ran 3 rounds of LLM labeling. See the LLM label notebook. We used a Gemini API key for the 3 rounds of labeling. We used the label rules and extra rules to tell gemini how to label. Label rules just means we give each label a detailed definition, and extra rules means we want to put something extra to tell gemini what to notice when doing its labeling. 
+In total, we ran 3 rounds of LLM labeling. See the LLM label notebook. We used a Gemini API key for the 3 rounds of labeling. We used the label rules and extra rules to teach Gemini how to label. "Label rules" means we give each label a detailed definition, and "extra rules" means we want to add something extra to tell Gemini what to notice when doing its labeling. 
 
-3-1 Labels definitions and extra rules:
+3-1 Label definitions and extra rules:
 
 Below are the 3 versions of the labels' definitions and 2 versions of extra rules:
 
@@ -98,7 +98,7 @@ Below are the 3 versions of the labels' definitions and 2 versions of extra rule
 
 3-2 Detailed Process:
 
-(1) We first ran LLM label with the first version of the label definitions and first version of the extra rules with the 50 reviews sample. The first round accuracy was 0.795. We compared the LLM labeling result with our hand labels. Next, we polished the label definitions, but kept the extra rules the same.
+(1) We ran the initial round of LLM labeling using the first version of the label definitions and first version of the extra rules with the 50 reviews sample. The first round accuracy was 0.795. We compared the LLM labeling result with our hand labels. We then polished the label definitions, but kept the extra rules the same.
 
 (2) Next, we ran the second round with the same sample using the V2 label definitions and V1 extra rules. The second round accuracy was 0.846. After, we polished the labels' definitions once again and this time also polished the extra rules.
 
@@ -108,16 +108,16 @@ Below are the 3 versions of the labels' definitions and 2 versions of extra rule
 
 Since we allowed for multiple labels, the way to calculate the accuracy became complex. There are many kinds of accuracy matrices, as figure 1 shows, and we chose to focus on the precision one.
 
-Figure1(below):
+Figure 1 (below):
 ![Evaluation metrics explained with Venn diagrams](melody_llmlable_images/metrics_venn1.png)
 
 The result of the first round of LLM labeling shows that we had high recall but comparably low precision, as figure 2 shows (with some exaggeration just to make it more clear to understand). After 2 rounds of polishing label definitions and 1 round of polishing extra rules, our precision accuracy for the 50 sample reviews increased from 0.795 to 0.912, which is visualized in figure 3.
 
-Figure 2(below):
+Figure 2 (below):
 ![Schematic of precision and recall](melody_llmlable_images/metrics_venn2.png)
 
 
-Figure 3(below):
+Figure 3 (below):
 ![Gemini over-labels more than it misses](melody_llmlable_images/metrics_venn3.png)
 
 **4.Exploratory text analysis.** We compared the keyword-matched and unmatched reviews using one- and two-word phrases that appeared in at least 15 reviews. We ranked phrases by a weighted log-odds score and removed selected author names, book-title terms, and trigger words from the comparison. For the unmatched group, we also inspected a random sample of 15 review excerpts and used an eight-topic non-negative matrix factorization (NMF) model on TF–IDF-weighted words to explore recurring complaints. See the [exploration notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) and the [figure notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/04_make_figures.ipynb).

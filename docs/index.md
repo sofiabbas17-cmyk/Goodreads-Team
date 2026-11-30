@@ -122,7 +122,8 @@ Figure 3 (below):
 
 **4. Exploratory text analysis.** We compared the keyword-matched and unmatched reviews using one- and two-word phrases that appeared in at least 15 reviews. We ranked phrases by a weighted log-odds score and removed selected author names, book-title terms, and trigger words from the comparison. For the unmatched group, we also inspected a random sample of 15 review excerpts and used an eight-topic non-negative matrix factorization (NMF) model on TF–IDF-weighted words to explore recurring complaints. See the [exploration notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) and the [figure notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/04_make_figures.ipynb).
 
-<img width="1800" height="1900" alt="distinctive_terms_table" src="https://github.com/user-attachments/assets/f3771b2b-ae41-47f1-9a19-cbf36420662b" />
+<img width="2598" height="2805" alt="tf-idf_words" src="https://github.com/user-attachments/assets/86d3c733-9622-4da1-a63c-2552912f71f8" />
+
 
 
 ## Findings

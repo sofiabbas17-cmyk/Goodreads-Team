@@ -39,7 +39,7 @@ We started with the children's-book subset of the UCSD Goodreads Book Graph and 
 
 ## Methods
 
-**1. Keyword screening to find the inappropriate data frame.** 
+**1. Keyword screening to create a dataframe of reviews with inappropriateness complaints.** 
 
 To find one-star reviews that may complain about appropriateness, we screened the 8,801 cleaned one-star reviews (English only, duplicates removed, at least 10 words) with a dictionary of trigger phrases. The phrases fall into five rule groups:
 

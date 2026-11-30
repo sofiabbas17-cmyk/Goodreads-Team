@@ -51,23 +51,23 @@ To find one-star reviews that may complain about appropriateness, we screened th
 | Age-fit phrase | Mismatch between the book and the reader's age | "too old for," "too young for," "too mature for," "too advanced for" |
 | Audience phrase | Book described as not meant for children | "not for," "not meant for," or "not intended for" followed by "kids," "children," or "young" (up to two words may appear in between, e.g., "not for children," "not meant for young readers," "not really for kids"); "not child friendly," "not kid friendly," "not family friendly" (with a space or a hyphen, and an optional "very," e.g., "not very kid-friendly") |
 
-Matching was case-insensitive. A review was kept if it contained at least one of these phrases, which gave us 224 reviews (2.5% of the one-star reviews). We went through all 224 reviews and only keep those that are really about inappropriate contents. As a result we get the final 163 reviews for later analysis. Also in this process, we came up with all the labels that we need for both hand labels and LLM labels in the later stage since we went through the most part of all these reviews.
+Matching was case-insensitive. A review was kept if it contained at least one of these phrases, which gave us 224 reviews (2.5% of the one-star reviews). We went through all 224 reviews and only kept those that are actually about inappropriate content. As a result we got the final 163 reviews for later analysis. Also in this process, we came up with all the labels that we used for both hand labels and LLM labels during the later stage.
 
-Limitations for this part: Screening only retrieves candidate reviews; it does not decide whether a review is really a complaint about appropriateness. Some matches are false positives, for example a reviewer saying that they themselves are "too old for" a book, or a description of a "night too dark for comfort." These cases are resolved in the hand-labeling step that follows. More importantly, because the sample is built from trigger phrases, our results describe how many of the reviews containing a trigger phrase are genuine complaints about appropriateness, and which topics they raise. Reviews that complain about inappropriate content without using any of these phrases are never included, so the 224 reviews should be read as a lower bound on the number of appropriateness complaints, not as an estimate of all of them.
+Limitations for this part: Screening only retrieves candidate reviews; it does not decide whether a review is really a complaint about appropriateness. Some matches are false positives, for example, a reviewer saying that they themselves are "too old for" a book, or a description of a "night too dark for comfort." These cases are resolved in the hand-labeling step that follows. More importantly, because the sample is built from trigger phrases, our results describe how many of the reviews containing a trigger phrase are genuine complaints about appropriateness, and which topics they raise. Reviews that complain about inappropriate content without using any of these phrases are never included, so the 224 reviews should be read as a lower bound on the number of appropriateness complaints, not as an estimate of all of them.
 
 
 **2.Hand labeling 50 reviews sample first.** 
 
-We first random pick 50 reviews as our sample from the total 163 reviews. And we hand label these reviews with 18 labels including: age-appropriateness, religion, racism, body-shaming, bad-influence, scary/dark, illustrations, abuse, ableism, non-factual, sexism, classism, violence, witchcraft, crude-language, drugs/alcohol, preachy, sexuality. Our hand label rule is: as long as one review is relevant to any theme of the labels, we will put the label for that review. In short, we allow multiple labels for each inappropriate review in the 50 samples and also the whole 163 reviews.
+We first randomly picked 50 reviews as our sample from the total 163 reviews. We hand labeled these reviews with 18 labels including: age-appropriateness, religion, racism, body-shaming, bad-influence, scary/dark, illustrations, abuse, ableism, non-factual, sexism, classism, violence, witchcraft, crude-language, drugs/alcohol, preachy, sexuality. Our hand label rule is: as long as one review is relevant to any theme of the labels, we will put the label for that review. In short, we allow multiple labels for each inappropriate review in both the 50 samples and also the rest of the 163 reviews.
 
 
 **3.Three rounds of LLM labeling.** 
 
-We totally ran 3 rounds of LLM labeling. See the LLM label notebook. We used Gemini API key for the 3 rounds of labeling. We used the label rules and extra rules to tell gemini how to label. Label rules just means we give each label detailed definition, and extra rules means we want to put something extra to tell gemini what to notice when doing its labeling. 
+In total, we ran 3 rounds of LLM labeling. See the LLM label notebook. We used a Gemini API key for the 3 rounds of labeling. We used the label rules and extra rules to tell gemini how to label. Label rules just means we give each label a detailed definition, and extra rules means we want to put something extra to tell gemini what to notice when doing its labeling. 
 
 3-1 Labels definitions and extra rules:
 
-Below is the 3 versions of labels' definition and 2 versions of extra rules. Below is the 3 versions of lables' definition and 2 versions of extra rules:
+Below are the 3 versions of the labels' definitions and 2 versions of extra rules:
 
 | Label | Definition/Rule (V1) | Definition/Rule (V2) | Definition/Rule (V3) | Notes |
 |---|---|---|---|---|
@@ -98,26 +98,26 @@ Below is the 3 versions of labels' definition and 2 versions of extra rules. Bel
 
 3-2 Detailed Process:
 
-(1) We First run LLM label with the 1st version of labels' definition and 1st version of extra rule with the 50 reviews sample. First round accuracy is: 0.795. We compared the LLM labeling result with our hand labels. And then we polish the labels' definitions but the extra rules stay the same.
+(1) We first ran LLM label with the first version of the label definitions and first version of the extra rules with the 50 reviews sample. The first round accuracy was 0.795. We compared the LLM labeling result with our hand labels. Next, we polished the label definitions, but kept the extra rules the same.
 
-(2) And then we run second round for the same 50 samples with the V2 labels definition and V1 extra rule. Second round accuracy is 0.846. And then we polish the labels' definitions again and this time also the extra rules.
+(2) Next, we ran the second round with the same sample using the V2 label definitions and V1 extra rules. The second round accuracy was 0.846. After, we polished the labels' definitions once again and this time also polished the extra rules.
 
-(3) And then we run third round for the same 50 samples with the V3 labels definition and V2 extra rule. Third round accuracy is 0.912. And then we use the last version to ask LLM to label the whole 163 reviews for later analysis.
+(3) Finally, we ran the third round for the same sample using the V3 label definitions and V2 extra rules. The third round accuracy was 0.912. After, we used the last version to ask the LLM to label all 163 reviews for later analysis.
 
 3-3 Accuracy metrics:
 
-Since we allow for multiple labels, the way to calculate the accuracy become complex. There are many kinds of accuracy matrixs like figure 1 shows and we choose to focus mainly on the precision one.
+Since we allowed for multiple labels, the way to calculate the accuracy became complex. There are many kinds of accuracy matrices, as figure 1 shows, and we chose to focus on the precision one.
 
 Figure1(below):
 ![Evaluation metrics explained with Venn diagrams](melody_llmlable_images/metrics_venn1.png)
 
-The result of the first round LLM labeling shows that we had high recall but comparably low precision, just like the figure2 shows (with little bit exaggeration just to make it more clear to understand), and after 2 rounds of polishing for labels definitions and 1 round of polishing for extra rules, our precision accuracy for the 50 sample reviews increases from 0.795 to 0.912, which can be understood that the result from figure2 ultimately become figure3.
+The result of the first round of LLM labeling shows that we had high recall but comparably low precision, as figure 2 shows (with some exaggeration just to make it more clear to understand). After 2 rounds of polishing label definitions and 1 round of polishing extra rules, our precision accuracy for the 50 sample reviews increased from 0.795 to 0.912, which is visualized in figure 3.
 
-Figure2(below):
+Figure 2(below):
 ![Schematic of precision and recall](melody_llmlable_images/metrics_venn2.png)
 
 
-Figure3(below):
+Figure 3(below):
 ![Gemini over-labels more than it misses](melody_llmlable_images/metrics_venn3.png)
 
 **4.Exploratory text analysis.** We compared the keyword-matched and unmatched reviews using one- and two-word phrases that appeared in at least 15 reviews. We ranked phrases by a weighted log-odds score and removed selected author names, book-title terms, and trigger words from the comparison. For the unmatched group, we also inspected a random sample of 15 review excerpts and used an eight-topic non-negative matrix factorization (NMF) model on TF–IDF-weighted words to explore recurring complaints. See the [exploration notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) and the [figure notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/04_make_figures.ipynb).

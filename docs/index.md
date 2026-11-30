@@ -39,11 +39,34 @@ We started with the children's-book subset of the UCSD Goodreads Book Graph and 
 
 ## Methods
 
-**Keyword screening.** We searched the 8,801 eligible reviews for words and phrases such as “inappropriate,” “not suitable,” “too scary,” and “not for kids.” The case-insensitive search flagged 224 candidates, all of which were exported for review. The triggering phrase was retained to show why each review was flagged.
+**1.Keyword screening.** To find one-star reviews that may complain about appropriateness, we screened the 8,801 cleaned one-star reviews (English only, duplicates removed, at least 10 words) with a dictionary of trigger phrases. The phrases fall into five rule groups:
 
-**Hand coding and comparison with Gemini.** We read the full text of a sample of candidates and coded whether the reviewer raised an appropriateness concern. Complaints about the plot or characters alone were coded as no. Confirmed complaints could receive multiple theme labels, such as age-appropriateness, bad influence, or violence. The project also saved Gemini theme labels for the complaints as a comparison with the human labels. Reviews without a keyword match could still contain appropriateness concerns, so the confirmed share measures complaints identified by this procedure.
+| Rule group | What it catches | Example trigger phrases |
+|---|---|---|
+| Explicit phrase | Explicit statements of inappropriateness | "inappropriate," "not age appropriate," "not suitable" |
+| Evaluative term | Evaluative words about the content | "offensive," "vulgar," "crude," "immoral" |
+| Intensity phrase | Content described as too intense | "too scary," "too violent," "too dark," "too disturbing" |
+| Age-fit phrase | Mismatch between the book and the reader's age | "too old for," "too young for" |
+| Audience phrase | Book described as not meant for children | "not for children," "not kid-friendly" |
 
-**Exploratory text analysis.** We compared the keyword-matched and unmatched reviews using one- and two-word phrases that appeared in at least 15 reviews. We ranked phrases by a weighted log-odds score and removed selected author names, book-title terms, and trigger words from the comparison. For the unmatched group, we also inspected a random sample of 15 review excerpts and used an eight-topic non-negative matrix factorization (NMF) model on TF–IDF-weighted words to explore recurring complaints. See the [exploration notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) and the [figure notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/04_make_figures.ipynb).
+Matching was case-insensitive. A review was kept if it contained at least one of these phrases, which gave us 224 reviews (2.5% of the one-star reviews).
+
+Limitations for this part: Screening only retrieves candidate reviews; it does not decide whether a review is really a complaint about appropriateness. Some matches are false positives, for example a reviewer saying that they themselves are "too old for" a book, or a description of a "night too dark for comfort." These cases are resolved in the hand-labeling step that follows. More importantly, because the sample is built from trigger phrases, our results describe how many of the reviews containing a trigger phrase are genuine complaints about appropriateness, and which topics they raise. Reviews that complain about inappropriate content without using any of these phrases are never included, so the 224 reviews should be read as a lower bound on the number of appropriateness complaints, not as an estimate of all of them.
+
+**（This is written by keai, keeps it just in case) Keyword screening.** We searched the 8,801 eligible reviews for words and phrases such as “inappropriate,” “not suitable,” “too scary,” and “not for kids.” The case-insensitive search flagged 224 candidates, all of which were exported for review. The triggering phrase was retained to show why each review was flagged.
+
+**2.Hand labeling 50 sample first.** We first random pick 50 reviews as our sample from the total 163 reviews. And we hand label these reviews with 18 labels including: AGE-APPROPRIATENESS, RELIGION, RACISM, BODY-SHAMING, BAD-INFLUENCE, SCARY/DARK, ILLUSTRATIONS, ABUSE, ABLEISM, NON-FACTUAL, SEXISM, CLASSISM, VIOLENCE, WITCHCRAFT, CRUDE LANGUAGE, DRUGS/ALCOHOL, PREACHY, SEXUALITY. Our hand label rule is: as long as one review is relevant to any theme of the labels, we will put the label for that review. In short, we allow multiple labels for each inappropriate review in the 50 samples and also the whole 163 reviews.
+
+**3.Three rounds of LLM labeling.** We totally ran 3 rounds of LLM labeling. See the LLM label notebook. We used Gemini API key for the 3 rounds of labeling. We used the label rules and extra rules to tell gemini how to label. Label rules just means we give each label detailed definition. and extra rules means we want to put something extra to tell gemini what to notice when doing the label. Below is the 3 versions of labels' definition and 2 versions of extra rules. Below is the 3 versions of lables' definition and 2 versions of extra rules:
+
+
+(1)We First run LLM label with the 1st version of labels' definition and 1st version of extra rule with the 50 reviews sample. And the accuracy is: and we compared the result with our hand labels. And then we polish the LLM labels but the extra rules stay the same.
+
+(2)And then we run second round for the same 50 samples, get the accuracy and compared the result with 
+
+**（This is written by keai, keeps it just in case) Hand coding and comparison with Gemini.** We read the full text of a sample of candidates and coded whether the reviewer raised an appropriateness concern. Complaints about the plot or characters alone were coded as no. Confirmed complaints could receive multiple theme labels, such as age-appropriateness, bad influence, or violence. The project also saved Gemini theme labels for the complaints as a comparison with the human labels. Reviews without a keyword match could still contain appropriateness concerns, so the confirmed share measures complaints identified by this procedure.
+
+**4.Exploratory text analysis.** We compared the keyword-matched and unmatched reviews using one- and two-word phrases that appeared in at least 15 reviews. We ranked phrases by a weighted log-odds score and removed selected author names, book-title terms, and trigger words from the comparison. For the unmatched group, we also inspected a random sample of 15 review excerpts and used an eight-topic non-negative matrix factorization (NMF) model on TF–IDF-weighted words to explore recurring complaints. See the [exploration notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) and the [figure notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/04_make_figures.ipynb).
 
 <img width="1800" height="1900" alt="distinctive_terms_table" src="https://github.com/user-attachments/assets/f3771b2b-ae41-47f1-9a19-cbf36420662b" />
 

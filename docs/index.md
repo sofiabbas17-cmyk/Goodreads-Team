@@ -51,7 +51,7 @@ To find one-star reviews that may complain about appropriateness, we screened th
 | Age-fit phrase | Mismatch between the book and the reader's age | "too old for," "too young for," "too mature for," "too advanced for" |
 | Audience phrase | Book described as not meant for children | "not for," "not meant for," or "not intended for" followed by "kids," "children," or "young" (up to two words may appear in between, e.g., "not for children," "not meant for young readers," "not really for kids"); "not child friendly," "not kid friendly," "not family friendly" (with a space or a hyphen, and an optional "very," e.g., "not very kid-friendly") |
 
-Matching was case-insensitive. A review was kept if it contained at least one of these phrases, which gave us 224 reviews (2.5% of the one-star reviews).
+Matching was case-insensitive. A review was kept if it contained at least one of these phrases, which gave us 224 reviews (2.5% of the one-star reviews). We went through all 224 reviews and only keep those that are really about inappropriate contents. As a result we get the final 163 reviews for later analysis. Also in this process, we came up with all the labels that we need for both hand labels and LLM labels in the later stage since we went through the most part of all these reviews.
 
 Limitations for this part: Screening only retrieves candidate reviews; it does not decide whether a review is really a complaint about appropriateness. Some matches are false positives, for example a reviewer saying that they themselves are "too old for" a book, or a description of a "night too dark for comfort." These cases are resolved in the hand-labeling step that follows. More importantly, because the sample is built from trigger phrases, our results describe how many of the reviews containing a trigger phrase are genuine complaints about appropriateness, and which topics they raise. Reviews that complain about inappropriate content without using any of these phrases are never included, so the 224 reviews should be read as a lower bound on the number of appropriateness complaints, not as an estimate of all of them.
 
@@ -63,7 +63,10 @@ We first random pick 50 reviews as our sample from the total 163 reviews. And we
 
 **3.Three rounds of LLM labeling.** 
 
-We totally ran 3 rounds of LLM labeling. See the LLM label notebook. We used Gemini API key for the 3 rounds of labeling. We used the label rules and extra rules to tell gemini how to label. Label rules just means we give each label detailed definition, and extra rules means we want to put something extra to tell gemini what to notice when doing its labeling. Below is the 3 versions of labels' definition and 2 versions of extra rules. Below is the 3 versions of lables' definition and 2 versions of extra rules:
+We totally ran 3 rounds of LLM labeling. See the LLM label notebook. We used Gemini API key for the 3 rounds of labeling. We used the label rules and extra rules to tell gemini how to label. Label rules just means we give each label detailed definition, and extra rules means we want to put something extra to tell gemini what to notice when doing its labeling. 
+
+3-1 Labels definitions and extra rules
+Below is the 3 versions of labels' definition and 2 versions of extra rules. Below is the 3 versions of lables' definition and 2 versions of extra rules:
 
 | Label | Definition/Rule (V1) | Definition/Rule (V2) | Definition/Rule (V3) | Notes |
 |---|---|---|---|---|
@@ -92,7 +95,7 @@ We totally ran 3 rounds of LLM labeling. See the LLM label notebook. We used Gem
 | Version A | V1 and V2 LLM labels above | 1. Label by the topic of the complaint. Give EVERY label whose rule is met. Give none if no rule is met.<br>2. Some complaints are inappropriate regardless of age (for example racist content). Do not add age-appropriateness for those unless the reviewer also says the book is not appropriate for children.<br>3. bad-influence and drugs/alcohol are always about a young audience: whenever you give either one, also give age-appropriateness.<br>4. Base the labels only on what the reviewer actually says. Do not infer a complaint that is not in the text. |
 | Version B | V3 LLM labels above | 1. Label by the topic of the complaint. Give every label whose definition is met by what the reviewer actually says; give none if no definition is met.<br>2. Base the labels only on the reviewer's own words. Do not infer a complaint that is not in the text. A review that only says the book is bad, boring, or disappointing, or that dislikes the plot or characters, gets no labels.<br>3. bad-influence and drugs/alcohol are always about a young audience: whenever either is given, also give age-appropriateness.<br>4. racism, ableism, and classism are about the book's treatment of people or subjects regardless of the audience's age. Do not add age-appropriateness for these unless the reviewer also says the book is not appropriate for children, or rule 3 applies.<br>5. If a complaint is about pictures, give illustrations plus the label for what is wrong with them (e.g., scary/dark or drugs/alcohol). Also give crude-language only when the pictures are suggestive, sexual, or vulgar.<br>6. scary/dark does not automatically imply age-appropriateness. Give age-appropriateness with scary/dark only when the reviewer says the book is not appropriate or suitable for children or a young age group. |
 
-Detailed Process:
+3-2 Detailed Process:
 
 (1) We First run LLM label with the 1st version of labels' definition and 1st version of extra rule with the 50 reviews sample. First round accuracy is: 0.795. We compared the LLM labeling result with our hand labels. And then we polish the labels' definitions but the extra rules stay the same.
 
@@ -100,9 +103,21 @@ Detailed Process:
 
 (3) And then we run third round for the same 50 samples with the V3 labels definition and V2 extra rule. Third round accuracy is 0.912. And then we use the last version to ask LLM to label the whole 163 reviews for later analysis.
 
-Accuracy metrics:
+3-3 Accuracy metrics:
 
-Since we allow for multiple labels, the way to calculate the accuracy become complex. 
+Since we allow for multiple labels, the way to calculate the accuracy become complex. There are many kinds of accuracy matrixs like figure 1 shows and we choose to focus mainly on the precision one.
+
+Figure1(below):
+![Evaluation metrics explained with Venn diagrams](melody_llmlable_images/metrics_venn1.png)
+
+The result of the first round LLM labeling shows that we had high recall but comparably low precision, just like the figure2 shows (with little bit exaggeration just to make it more clear to understand), and after 2 rounds of polishing for labels definitions and 1 round of polishing for extra rules, our precision accuracy for the 50 sample reviews increases from 0.795 to 0.912, which can be understood that the result from figure2 ultimately become figure3.
+
+Figure2(below):
+![Schematic of precision and recall](melody_llmlable_images/metrics_venn2.png)
+
+
+Figure3(below):
+![Gemini over-labels more than it misses](melody_llmlable_images/metrics_venn3.png)
 
 **4.Exploratory text analysis.** We compared the keyword-matched and unmatched reviews using one- and two-word phrases that appeared in at least 15 reviews. We ranked phrases by a weighted log-odds score and removed selected author names, book-title terms, and trigger words from the comparison. For the unmatched group, we also inspected a random sample of 15 review excerpts and used an eight-topic non-negative matrix factorization (NMF) model on TF–IDF-weighted words to explore recurring complaints. See the [exploration notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/02_explore_data.ipynb) and the [figure notebook](https://github.com/sofiabbas17-cmyk/Goodreads-Team/blob/main/notebooks/04_make_figures.ipynb).
 

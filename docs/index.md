@@ -10,7 +10,7 @@ information, or material that you do not have permission to share.
 
 <img width="1200" height="628" alt="1_1An64QITH2du6dsmZQZQxg" src="https://github.com/user-attachments/assets/933f4267-25d3-4c46-ae59-d85b6ddc057a" />
 
-# Exploring GoodReads Reviews: _Children Books' One-Star Reviews_
+# Exploring GoodReads Reviews: _Children's Books' One-Star Reviews_
 
 **Team:** Keai, Melody, Sofia
 

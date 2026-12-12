@@ -10,11 +10,13 @@
 - **Important limitations:** 1. Our data sample is relatively small so we can’t make broad conclusions about how relevant certain topics are in reviews. 2. Our keyword screening method limits our sample to reviews screened to have complaints of inappropriateness. Potential candidate reviews may have been overlooked by this screening round. 3. These reviews are from the years 2007 to 2017. This means we can not confidently suggest what our findings may reflect in the current cultural moment. Rather, these findings give us a snapshot that perhaps acts as the precursor for what recent reviews reveal to us.
 
 ## Setup
+
 1. Clone the repository and open the folder in VS Code.
-2. In a terminal in that folder, run `uv sync --frozen`.
-3. Download the data (see Data and privacy) into `data/raw/`.
-4. Set your LLM API key as an environment variable (see Data and privacy).
-5. Follow the run order below.
+2. Install uv
+3. In a terminal in that folder, run `uv sync --frozen`.
+4. Download the data (see Data and privacy) into `data/raw/`.
+5. Set your LLM API key as an environment variable (see Data and privacy).
+6. Follow the run order below.
 
 ### Current run order
 
@@ -28,11 +30,10 @@ Run each script from the repository root after `uv sync --frozen`.
 ## Data and privacy
 
 - **Source and access method:** `goodreads_reviews_children.json`, the children's-genre reviews file from the UCSD Goodreads Book Graph dataset (https://mengtingwan.github.io/data/goodreads.html). Download it from the dataset page.
-- **Coverage:** English-language one-star reviews of children's books written 2007–2017. Reviews under 10 words were dropped, and a keyword screen was used to find candidate inappropriateness complaints. Counts: 10,721 one-star reviews, 8,801 after dropping short reviews, 224 keyword candidates, 163 confirmed inappropriateness complaints.
-- **What may be committed:** small derived files only, such as hand-coded labels and LLM label outputs, if the dataset's terms allow sharing review text.
-- **What must stay outside GitHub:** the raw `goodreads_reviews_children.json` file, which is too large for GitHub, and any API keys.
-- **How a new reader can obtain or reconstruct the data:** download the file from the link above, save it as `data/raw/goodreads_reviews_children.json` (this folder is gitignored), then run the scripts in the order below.
-- **API key:** script 03 calls an LLM API. Set your key as an environment variable before running it (`export GEMINI_API_KEY=...`, or whatever your script reads). Never commit it.
+- **Coverage:** English-language one-star reviews of children's books written 2007–2017. Reviews under 10 words were dropped, and a keyword screen was used to find candidate inappropriateness complaints. Counts: 9,725 one-star reviews, 8,801 after dropping short reviews, 224 keyword candidates, 163 confirmed inappropriateness complaints.
+- **What must stay outside GitHub:** the raw `goodreads_reviews_children.json` file, which is too large for GitHub, any API keys, and derived files containing review text.
+- **How a new reader can obtain or reconstruct the data:** download the file from the link above, save it as `data/raw/goodreads_reviews_children.json` (this folder is gitignored), then run the scripts in the run order above.
+- **API key:** script 03 calls an LLM API. Set your key as an environment variable before running it (`export GEMINI_API_KEY=...`). Never commit it.
 
 Never commit passwords, API keys, tokens, `.env` files, private data, or files
 you do not have permission to share. The template ignores `data/raw/` and

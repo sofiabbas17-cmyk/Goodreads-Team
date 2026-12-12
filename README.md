@@ -1,18 +1,13 @@
-# Final project: [working title]
-
-Use this repository for your COMPSS 211A team project. Replace the bracketed
-prompts as your project develops. A reader should eventually be able to use
-this README to reproduce your work and use the project website to understand
-your question, evidence, interpretation, and limitations.
+# Exploring GoodReads Reviews: Children’s Books’ One-Star Reviews
 
 ## Project overview
 
-- **Research question:** [What are you trying to learn?]
-- **Team members:** [Melody, Keai, Sofia]
-- **Unit of analysis:** [What does one row or document represent?]
-- **Data source:** [for melody test-good read data]
-- **Main result:** [Complete this after the analysis.]
-- **Important limitation:** [Complete this as soon as you identify one.]
+- **Research question:** Among one-star reviews of children’s books on Goodreads, what share of the reviews are complaints of appropriateness and which topics or themes do they judge as inappropriate, particularly for the intended child audience?
+- **Team members:** Melody, Keai, Sofia
+- **Unit of analysis:** One user review of one children's book
+- **Data source:** UCSD Goodreads Book Graph dataset
+- **Main result:** Within one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. This supports the claim that reviewers are most concerned with children’s books containing content that will have a bad-influence on children and content that depicts drugs/alcohol and crude-language. Additionally, the topic of racism is a top complaint among children’s book reviews, but it is a complaint associated with general inappropriateness, rather than age-appropriateness. We suggest, then, that complaints of racism tend to be representational complaints, rather than child-oriented complaints.
+- **Important limitations:** 1. Our data sample is relatively small so we can’t make broad conclusions about how relevant certain topics are in reviews. 2. Our keyword screening method limits our sample to reviews screened to have complaints of inappropriateness. Potential candidate reviews may have been overlooked by this screening round. 3. These reviews are from the years 2007 to 2017. This means we can not confidently suggest what our findings may reflect in the current cultural moment. Rather, these findings give us a snapshot that perhaps acts as the precursor for what recent reviews reveal to us.
 
 ## Start here
 

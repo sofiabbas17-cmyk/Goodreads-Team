@@ -12,7 +12,7 @@
 ## Setup
 
 1. Clone the repository and open the folder in VS Code.
-2. Install uv
+2. Install [uv]([url](https://docs.astral.sh/uv/)). 
 3. In a terminal in that folder, run `uv sync --frozen`.
 4. Download the data (see Data and privacy) into `data/raw/`.
 5. Set your LLM API key as an environment variable (see Data and privacy).
@@ -23,7 +23,7 @@
 Run each script from the repository root after `uv sync --frozen`.
 
 1. `uv run python scripts/01_preliminary_data_cleaning.py`: loads the raw reviews, keeps one-star reviews, drops short reviews, and runs the keyword screen. 
-2. `uv run python scripts/02_hand_label_method.py`: builds the hand-labeling set / processes hand-coded appropriateness and theme labels. 
+2. `uv run python scripts/02_hand_label_method.py`: builds the hand-labeling set. 
 3. `uv run python scripts/03_llm_label_method.py`: labels reviews with an LLM via API. Requires an API key (see Data and privacy). 
 4. `uv run python scripts/04_creating_visualizations.py`: makes the visualizations seen on the [website]([url](https://sofiabbas17-cmyk.github.io/Goodreads-Team/)).
 
@@ -40,7 +40,7 @@ you do not have permission to share. The template ignores `data/raw/` and
 `data/private/`, but a `.gitignore` rule is not a substitute for checking every
 commit.
 
-## Results and interpretation / Final project website
+## Final project website
 
 Full findings, figures, validation, and limitations are on the final project website: https://sofiabbas17-cmyk.github.io/Goodreads-Team/
 

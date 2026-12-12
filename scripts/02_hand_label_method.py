@@ -8,7 +8,7 @@ from sklearn.feature_extraction.text import CountVectorizer, ENGLISH_STOP_WORDS
 import matplotlib.pyplot as plt
 plt.style.use("Solarize_Light2")
 
-data_clean = "goodreads_onestar_clean.csv"   # cleaned data, one-star reviews only
+data_clean = "../data/goodreads_onestar_clean.csv"   # cleaned data, one-star reviews only
 TEXT_COL = "review_text"   # name of the column with the review text
 MIN_WORDS = 10             # skip reviews shorter than this many words
 SEED = 42 # random seed for reproducibility
@@ -24,7 +24,7 @@ print(f"1-star reviews: {len(one_star)}") # printing the number of 1-star review
 # Pre-Analysis Code: Hand Labeling Method
 from sklearn.preprocessing import MultiLabelBinarizer
 
-df = pd.read_csv("inappropriate_reviews_labels.csv") # reading in the hand-labeled reviews from the CSV file
+df = pd.read_csv("../data/inappropriate_reviews_labels.csv") # reading in the hand-labeled reviews from the CSV file
 df["labels"] = df["labels"].fillna("").str.split(";").apply(   # splitting the labels column into a list of labels for each review, including labels separated by semicolons, and filling in any missing values with an empty string
     lambda xs: [x.strip() for x in xs if x.strip()] # removing any stray spaces and empty strings from the list of labels
 )
@@ -44,7 +44,7 @@ df_inappropriate.drop(df_inappropriate.index[0:3], inplace=True) # filtering out
 df_inappropriate_llm = df_inappropriate[["review_id", "book_id", "review_text", "labels","notes"]].copy()
 df_inappropriate_llm["llm_labels"] = None
 df_inappropriate_llm["llm_reasoning"] = None
-df_inappropriate_llm.to_csv("inappropriate_reviews_llm_labels.csv", index=False)
+df_inappropriate_llm.to_csv("../data/inappropriate_reviews_llm_labels.csv", index=False)
 #####
 
 # counting how many reviews have been flagged for each label, by exploding the list of labels into separate rows and counting how many times each label occurs

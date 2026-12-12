@@ -20,7 +20,7 @@ def parse_labels(cell):
         return []
     return [x.strip() for x in ast.literal_eval(cell)]
 
-df = pd.read_csv("fourth_round_llm.csv", dtype=str, keep_default_na=False)
+df = pd.read_csv("../data/fourth_round_llm.csv", dtype=str, keep_default_na=False)
 df["llm_labels"] = df["llm_labels"].apply(parse_labels)
 df["labels"] = df["labels"].apply(parse_labels)      # hand labels are stored the same way
 

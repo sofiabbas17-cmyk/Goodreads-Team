@@ -111,12 +111,10 @@ A simple notebook-first workflow is:
 
 ### Current run order
 
-Replace this example with your actual files:
-
-1. `[data-access step or script]`
-2. `[preparation notebook or script]`
-3. `[analysis notebook]`
-4. `[figure or table step]`
+1. [`scripts/01_preliminary_data_cleaning.py`](scripts/01_preliminary_data_cleaning.py)
+2. [`scripts/02_hand_label_method.py`](scripts/02_hand_label_method.py)
+3. [`scripts/03_llm_label_method.py`](scripts/03_llm_label_method.py)
+4. [`scripts/04_creating_visualizations.py`](scripts/04_creating_visualizations.py)
 
 ## Working together with GitHub
 
@@ -124,7 +122,7 @@ Do not do substantial project work directly on `main`. For each small task:
 
 1. switch to `main` in GitHub Desktop and **Fetch origin**;
 2. pull any new commits;
-3. create a short branch named for the task, such as `document-data-source` or
+3. create a short br2anch named for the task, such as `document-data-source` or
    `add-first-figure`;
 4. make one focused change;
 5. inspect the changed files in GitHub Desktop;

@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 
-DATA_PATH = Path("data/inappropriate_reviews_llm_labels_edit.csv")   # the team's latest CSV
+DATA_PATH = Path("../data/inappropriate_reviews_llm_labels_edit.csv")   # the team's latest CSV
 ID_COL = "review_id"
 TEXT_COL = "review_text"      # the ONLY column sent to Gemini
 HAND_COL = "labels"           # hand labels: used for scoring only, never sent to Gemini
@@ -112,7 +112,7 @@ print(SYSTEM_V1)
 
 # loading table and taking 50 review sample
 # keep_default_na=False keeps empty cells as "" instead of NaN, so the table is written back exactly as it was read.
-DATA_PATH = Path("inappropriate_reviews_llm_labels_edit.csv")
+DATA_PATH = Path("../data/inappropriate_reviews_llm_labels_edit.csv")
 
 data = pd.read_csv(DATA_PATH, dtype=str, keep_default_na=False)
 ORIGINAL_COLUMNS = list(data.columns)
@@ -216,7 +216,7 @@ def fill_columns(table, results, only_ids=None):
 
 
 v1_filled = fill_columns(data, v1_results, only_ids=sample["id"])
-v1_filled.to_csv(OUT_DIR / "inappropriate_reviews_llm_v1b_sample50.csv", index=False)
+v1_filled.to_csv(OUT_DIR / "../data/inappropriate_reviews_llm_v1b_sample50.csv", index=False)
 print("Saved the 50 sampled reviews with llm_labels and llm_reasoning filled in:", v1_filled.shape)
 v1_filled[[ID_COL, HAND_COL, "llm_labels", "llm_reasoning"]].head()
 
@@ -275,7 +275,7 @@ pd.set_option("display.max_colwidth", None)
 v1_disagreements = v1_eval[~v1_eval["exact_match"]][
     [ID_COL, TEXT_COL, HAND_COL, "llm_labels", "missed_by_llm", "extra_from_llm", "llm_reasoning", "notes"]
 ]
-v1_disagreements.to_csv(OUT_DIR / "v1_disagreements.csv", index=False)   # share this file with the group
+v1_disagreements.to_csv(OUT_DIR / "../data/v1_disagreements.csv", index=False)   # share this file with the group
 print(len(v1_disagreements), "of", len(v1_eval), "reviews differ")
 v1_disagreements.head(1)
 
@@ -370,7 +370,7 @@ topic_table["llm_share"] = (topic_table["llm_reviews"] / n).round(3)
 topic_table["hand_share"] = (topic_table["hand_reviews"] / n).round(3)
 topic_table = topic_table.sort_values("llm_reviews", ascending=False)
 topic_table.index.name = "label"
-topic_table.to_csv(OUT_DIR / "topic_counts.csv")
+topic_table.to_csv(OUT_DIR / "../data/topic_counts.csv")
 
 print(n, "reviews;", sum(1 for c in final["llm_labels"] if not to_set(c)), "got no label from Gemini")
 topic_table
@@ -378,4 +378,4 @@ topic_table
 # convert final round of llm labeling into csv file to use for visualizations
 fourth_round_llm = final[[ID_COL, HAND_COL, "llm_labels", "llm_reasoning"]]
 
-fourth_round_llm.to_csv("fourth_round_llm.csv", index = False) 
+fourth_round_llm.to_csv("../data/fourth_round_llm.csv", index = False) 

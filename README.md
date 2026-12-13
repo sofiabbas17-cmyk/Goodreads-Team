@@ -4,6 +4,10 @@
 
 - **Research question:** Among one-star reviews of children’s books on Goodreads, what share of the reviews are complaints of appropriateness and which topics or themes do they judge as inappropriate, particularly for the intended child audience?
 - **Team members:** Melody, Keai, Sofia
+- **Team roles:**
+  - Hand Labeling Method: Keai
+  - LLM Labeling Method: Melody
+  - Analysis and Visualizations: Sofia   
 - **Unit of analysis:** One user review of one children's book
 - **Data source:** UCSD Goodreads Book Graph dataset
 - **Main result:** Within one-star reviews with inappropriate complaints, age-appropriateness leads as the most common themes. Across reviews flagged with age-appropriateness complaints, the themes of bad-influence, crude-language, and drugs/alcohol were significantly more common. Reviews flagged with racism complaints were fourth most common overall, and the least commonly associated with age-appropriateness to a significant degree. This supports the claim that reviewers are most concerned with children’s books containing content that will have a bad-influence on children and content that depicts drugs/alcohol and crude-language. Additionally, the topic of racism is a top complaint among children’s book reviews, but it is a complaint associated with general inappropriateness, rather than age-appropriateness. We suggest, then, that complaints of racism tend to be representational complaints, rather than child-oriented complaints.
